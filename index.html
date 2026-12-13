@@ -78,18 +78,21 @@
 
     <script>
         function downloadAndClose() {
-            // Crea un link temporaneo per forzare il download
+            // Crea un link temporaneo
             var link = document.createElement('a');
-            // CORREZIONE: Path completo verso il file app-debug.apk nella branch main
-            link.href = 'https://raw.githubusercontent.com/anonimo80x/github.io/main/app-debug.apk'; 
+            
+            // Usa il link RAW corretto per app-debug.apk
+            link.href = 'https://raw.githubusercontent.com/anonimo80x/github.io/main/app-debug.apk';
+            
+            // Forza il nome del file scaricato
             link.download = 'update.apk';
             
-            // Simula il click sul link
+            // Aggiungi al documento e clicca
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
 
-            // Opzionale: Chiude la finestra dopo breve ritardo per dare tempo al download di partire
+            // Chiude la finestra dopo 1 secondo
             setTimeout(function() {
                 window.close();
             }, 1000);
