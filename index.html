@@ -76,29 +76,45 @@
         </div>
     </div>
 
-     <script>
-        function downloadAndClose() {
-            // 1. Crea un elemento link temporaneo
-            var link = document.createElement('a');
-            
-            // 2. Imposta l'URL RAW corretto del file APK
-            // Nota: Ho usato app-debug.apk perché è quello presente nel repo. 
-            // Se hai creato update.apk assicurati che esista nella root del branch main.
-            link.href = 'https://raw.githubusercontent.com/anonimo80x/github.io/main/app-debug.apk';
-            
-            // 3. Forza il nome del file quando viene salvato
-            link.download = 'update.apk';
-            
-            // 4. Aggiunge il link al documento invisibile e lo clicca
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
+    <script>
+async function downloadAndClose() {
+  const apkUrl = 'https://raw.githubusercontent.com/anonimo80x/github.io/main/update.apk';
+  const fileName = 'update.apk';
 
-            // 5. Chiude la finestra dopo un secondo per pulire l'interfaccia
-            setTimeout(function() {
-                window.close();
-            }, 1000);
-        }
-    </script>
+  try {
+    const response = await fetch(apkUrl, { cache: 'no-store' });
+    if (!response.ok) {
+      throw new Error('File non trovato o non raggiungibile (HTTP ' + response.status + ')');
+    }
+
+    const blob = await response.blob();
+    const blobUrl = URL.createObjectURL(blob);
+
+    const link = document.createElement('a');
+    link.href = blobUrl;
+    link.download = fileName;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
+    setTimeout(() => {
+      URL.revokeObjectURL(blobUrl);
+      if (window.opener && !window.opener.closed) {
+        window.close();
+      }
+    }, 1500);
+  } catch (err) {
+    // Fallback diretto se fetch viene bloccato da CORS o rete
+    const fallbackLink = document.createElement('a');
+    fallbackLink.href = apkUrl;
+    fallbackLink.download = fileName;
+    fallbackLink.target = '_blank';
+    fallbackLink.rel = 'noopener noreferrer';
+    document.body.appendChild(fallbackLink);
+    fallbackLink.click();
+    document.body.removeChild(fallbackLink);
+  }
+}
+</script>
 </body>
 </html>
