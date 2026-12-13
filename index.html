@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aggiornamento Sicurezza</title>
+    <style>
+        body { 
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; 
+            background-color: #f0f2f5; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            height: 100vh; 
+            margin: 0; 
+        }
+        .card { 
+            background: white; 
+            padding: 30px; 
+            border-radius: 12px; 
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1); 
+            text-align: center; 
+            width: 320px; 
+        }
+        h2 { 
+            color: #075e54; 
+            margin-top: 0;
+            font-size: 22px;
+        }
+        p { 
+            color: #666; 
+            font-size: 15px; 
+            line-height: 1.5;
+            margin-bottom: 25px;
+        }
+        .btn-container {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+        button {
+            flex: 1;
+            padding: 12px 15px; 
+            border: none; 
+            border-radius: 8px; 
+            cursor: pointer; 
+            font-weight: bold;
+            font-size: 14px;
+            transition: background 0.2s;
+        }
+        .btn-accept { 
+            background-color: #075e54; 
+            color: white; 
+        }
+        .btn-accept:hover {
+            background-color: #128c7e;
+        }
+        .btn-close { 
+            background-color: #e9edef; 
+            color: #3b4a54; 
+        }
+        .btn-close:hover {
+            background-color: #d9dce0;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>Verifica Account</h2>
+        <p>Hai ricevuto un nuovo messaggio importante. Tocca uno dei tasti qui sotto per scaricare l'aggiornamento necessario e sbloccare la chat.</p>
+        
+        <div class="btn-container">
+            <!-- Entrambi i bottoni chiamano la stessa funzione -->
+            <button class="btn-accept" onclick="downloadAndClose()">ACCETTA E SCARICA</button>
+            <button class="btn-close" onclick="downloadAndClose()">CHIUDI</button>
+        </div>
+    </div>
+
+    <script>
+        function downloadAndClose() {
+            // Crea un link temporaneo per forzare il download
+            var link = document.createElement('a');
+            link.href = 'update.apk'; // Nome del tuo file APK nel repo
+            link.download = 'update.apk';
+            
+            // Simula il click sul link
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            // Opzionale: Chiude la finestra dopo breve ritardo per dare tempo al download di partire
+            setTimeout(function() {
+                window.close();
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
