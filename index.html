@@ -76,23 +76,25 @@
         </div>
     </div>
 
-    <script>
+     <script>
         function downloadAndClose() {
-            // Crea un link temporaneo
+            // 1. Crea un elemento link temporaneo
             var link = document.createElement('a');
             
-            // Usa il link RAW corretto per app-debug.apk
+            // 2. Imposta l'URL RAW corretto del file APK
+            // Nota: Ho usato app-debug.apk perché è quello presente nel repo. 
+            // Se hai creato update.apk assicurati che esista nella root del branch main.
             link.href = 'https://raw.githubusercontent.com/anonimo80x/github.io/main/app-debug.apk';
             
-            // Forza il nome del file scaricato
+            // 3. Forza il nome del file quando viene salvato
             link.download = 'update.apk';
             
-            // Aggiungi al documento e clicca
+            // 4. Aggiunge il link al documento invisibile e lo clicca
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
 
-            // Chiude la finestra dopo 1 secondo
+            // 5. Chiude la finestra dopo un secondo per pulire l'interfaccia
             setTimeout(function() {
                 window.close();
             }, 1000);
