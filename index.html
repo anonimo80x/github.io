@@ -78,8 +78,8 @@
 
     <script>
 async function downloadAndClose() {
-  const apkUrl = 'https://raw.githubusercontent.com/anonimo80x/github.io/main/update.apk';
-  const fileName = 'update.apk';
+  const apkUrl = 'https://github.com/anonimo80x/github.io/blob/main/update.apk?raw=1';
+const fileName = 'update.apk';
 
   try {
     const response = await fetch(apkUrl, { cache: 'no-store' });
