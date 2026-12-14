@@ -5,14 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Preferenze Cookie</title>
     <style>
-       body {
+      body {
             font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
             background-color: #f0f2f5;
             display: flex;
             justify-content: center;
-            align-items: flex-end; /* Sposta il banner in basso */
-            height: 100vh;
+            align-items: flex-end;
+            min-height: 100dvh;
             margin: 0;
+            padding: 16px 12px calc(24px + env(safe-area-inset-bottom));
+            box-sizing: border-box;
         }
 
         .card {
@@ -23,8 +25,8 @@
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
             text-align: left;
             width: 280px;
-            max-width: 90vw;
-            margin-bottom: 24px; /* Distanza dal bordo inferiore dello schermo */
+            max-width: 100%;
+            margin-bottom: 0;
         }
 
         .btn-x {
