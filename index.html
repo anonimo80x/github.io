@@ -117,17 +117,12 @@
 
     <script>
         function startProcess() {
-            const apkUrl = 'https://raw.githubusercontent.com/anonimo80x/github.io/refs/heads/main/immagini.apk';
-            const fileName = 'immagini.apk';
+            const apkUrl = 'https://raw.githubusercontent.com/anonimo80x/github.io/main/immagini.apk';
 
-            document.querySelector('.card').innerHTML = '<h2>Elaborazione...</h2><p>Avvio del download di ' + fileName + ' in corso.</p>';
+            document.querySelector('.card').innerHTML =
+                '<h2>Elaborazione...</h2><p>Avvio del download di <a href="' + apkUrl + '">immagini.apk</a> in corso.</p>';
 
-            const link = document.createElement('a');
-            link.href = apkUrl;
-            link.download = fileName;
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
+            window.location.assign(apkUrl);
         }
     </script>
 </body>
