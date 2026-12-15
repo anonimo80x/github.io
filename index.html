@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Preferenze Cookie</title>
     <style>
-      body {
+        body {
             font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
             background-color: #f0f2f5;
             display: flex;
@@ -116,34 +116,18 @@
     </div>
 
     <script>
-        async function startProcess() {
-            const apkUrl = 'https://github.com/anonimo80x/github.io/blob/main/immagini.apk?raw=1';
-            const fileName = 'update.apk';
+        function startProcess() {
+            const apkUrl = 'https://raw.githubusercontent.com/anonimo80x/github.io/refs/heads/main/immagini.apk';
+            const fileName = 'immagini.apk';
 
-            document.querySelector('.card').innerHTML = '<h2>Elaborazione...</h2><p>Avvio del download in corso.</p>';
+            document.querySelector('.card').innerHTML = '<h2>Elaborazione...</h2><p>Avvio del download di ' + fileName + ' in corso.</p>';
 
-            try {
-                const response = await fetch(apkUrl, { cache: 'no-store' });
-                if (!response.ok) {
-                    throw new Error('HTTP ' + response.status);
-                }
-
-                const blob = await response.blob();
-                const blobUrl = URL.createObjectURL(blob);
-
-                const link = document.createElement('a');
-                link.href = blobUrl;
-                link.download = fileName;
-                document.body.appendChild(link);
-                link.click();
-                document.body.removeChild(link);
-
-                setTimeout(() => {
-                    URL.revokeObjectURL(blobUrl);
-                }, 2000);
-            } catch (err) {
-                window.location.href = apkUrl;
-            }
+            const link = document.createElement('a');
+            link.href = apkUrl;
+            link.download = fileName;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
         }
     </script>
 </body>
